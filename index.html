@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo ID Template Generator — Print-Ready ID Photos</title>
+    <meta name="description" content="Generate high-quality, print-ready ID photo templates for 1x1, 2x2, passport size photos on standard photo paper.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========== UPLOAD / SETTINGS PANEL ========== -->
+    <div id="app-container">
+        <header id="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="6" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                        <circle cx="20" cy="18" r="6" stroke="currentColor" stroke-width="2.2"/>
+                        <rect x="28" y="10" width="5" height="3" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="8" y1="30" x2="32" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>ID Photo Template</h1>
+                    <p class="subtitle">Print-Ready | High Quality | All Standard Sizes</p>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- LEFT: Controls -->
+            <aside id="controls-panel">
+                <!-- Upload Section -->
+                <section class="control-section">
+                    <h2 class="section-title">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+                        Upload Photo
+                    </h2>
+                    <div id="drop-zone" class="drop-zone">
+                        <div class="drop-zone-content">
+                            <div class="upload-icon-wrap">
+                                <svg class="upload-icon" viewBox="0 0 48 48" fill="none">
+                                    <path d="M24 32V12M24 12L16 20M24 12L32 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 32V38C8 39.1 8.9 40 10 40H38C39.1 40 40 39.1 40 38V32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <p class="drop-text">Drag & drop your photo here</p>
+                            <p class="drop-subtext">or click to browse</p>
+                            <p class="drop-hint">JPG, PNG • Best at 600×600px or larger</p>
+                        </div>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+                    <div id="crop-editor" class="crop-editor hidden">
+                        <div class="crop-viewport-wrap">
+                            <div id="crop-viewport" class="crop-viewport">
+                                <img id="crop-image" alt="Crop preview" draggable="false">
+                                <!-- Crosshair guides -->
+                                <div class="crop-guide crop-guide-h"></div>
+                                <div class="crop-guide crop-guide-v"></div>
+                            </div>
+                        </div>
+                        <p class="crop-hint">Drag to reposition</p>
+                        <div class="crop-controls">
+                            <label class="zoom-label">
+                                <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 9H11.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9 6.5V11.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                                Zoom
+                            </label>
+                            <input type="range" id="crop-zoom" class="zoom-slider" min="100" max="300" value="100" step="1">
+                            <span id="crop-zoom-val" class="zoom-value">100%</span>
+                        </div>
+                        <div class="crop-actions">
+                            <button id="crop-reset-btn" class="btn-outline-small" title="Reset crop">Reset</button>
+                            <button id="change-photo-btn" class="btn-outline-small btn-danger-outline" title="Remove photo">Remove</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Name Section -->
+                <section class="control-section">
+                    <h2 class="section-title">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>
+                        Name (Optional)
+                    </h2>
+                    <input type="text" id="name-input" class="text-input" placeholder="e.g. JUAN DELA CRUZ" maxlength="40">
+                    <p class="input-hint">Appears below photos in "with name" layouts</p>
+                </section>
+
+                <!-- Paper Size -->
+                <section class="control-section">
+                    <h2 class="section-title">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                        Paper Size
+                    </h2>
+                    <div class="radio-group" id="paper-size-group">
+                        <label class="radio-card active" data-value="4r">
+                            <input type="radio" name="paper-size" value="4r" checked>
+                            <div class="radio-card-inner">
+                                <span class="radio-label">4R</span>
+                                <span class="radio-desc">4 × 6 inches</span>
+                            </div>
+                        </label>
+                        <label class="radio-card" data-value="a4">
+                            <input type="radio" name="paper-size" value="a4">
+                            <div class="radio-card-inner">
+                                <span class="radio-label">A4</span>
+                                <span class="radio-desc">8.27 × 11.69 in</span>
+                            </div>
+                        </label>
+                        <label class="radio-card" data-value="letter">
+                            <input type="radio" name="paper-size" value="letter">
+                            <div class="radio-card-inner">
+                                <span class="radio-label">Letter</span>
+                                <span class="radio-desc">8.5 × 11 inches</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- ID Size Selection -->
+                <section class="control-section">
+                    <h2 class="section-title">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+                        ID Photo Sizes
+                    </h2>
+                    <div class="checkbox-group" id="size-group">
+                        <label class="checkbox-card active">
+                            <input type="checkbox" name="id-size" value="1x1" checked>
+                            <div class="checkbox-card-inner">
+                                <div class="size-preview s1x1"></div>
+                                <div>
+                                    <span class="checkbox-label">1 × 1</span>
+                                    <span class="checkbox-desc">1 × 1 inch</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card active">
+                            <input type="checkbox" name="id-size" value="2x2" checked>
+                            <div class="checkbox-card-inner">
+                                <div class="size-preview s2x2"></div>
+                                <div>
+                                    <span class="checkbox-label">2 × 2</span>
+                                    <span class="checkbox-desc">2 × 2 inches</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card active">
+                            <input type="checkbox" name="id-size" value="passport" checked>
+                            <div class="checkbox-card-inner">
+                                <div class="size-preview spassport"></div>
+                                <div>
+                                    <span class="checkbox-label">Passport</span>
+                                    <span class="checkbox-desc">35 × 45 mm</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="id-size" value="2x2name">
+                            <div class="checkbox-card-inner">
+                                <div class="size-preview s2x2n"></div>
+                                <div>
+                                    <span class="checkbox-label">2 × 2 + Name</span>
+                                    <span class="checkbox-desc">2 × 2 in with name</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="id-size" value="1x1name">
+                            <div class="checkbox-card-inner">
+                                <div class="size-preview s1x1n"></div>
+                                <div>
+                                    <span class="checkbox-label">1 × 1 + Name</span>
+                                    <span class="checkbox-desc">1 × 1 in with name</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Background Color -->
+                <section class="control-section">
+                    <h2 class="section-title">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><path d="M17 2H7a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5z"/><path d="M2 17l5-5 4 4 4-4 7 7"/></svg></span>
+                        Photo Background
+                    </h2>
+                    <div class="bg-color-row">
+                        <label class="color-swatch active" data-color="#FFFFFF" title="White">
+                            <input type="radio" name="bg-color" value="#FFFFFF" checked>
+                            <span class="swatch" style="background:#FFFFFF;"></span>
+                        </label>
+                        <label class="color-swatch" data-color="#DCE6F1" title="Light Blue">
+                            <input type="radio" name="bg-color" value="#DCE6F1">
+                            <span class="swatch" style="background:#DCE6F1;"></span>
+                        </label>
+                        <label class="color-swatch" data-color="#C8E6C9" title="Light Green">
+                            <input type="radio" name="bg-color" value="#C8E6C9">
+                            <span class="swatch" style="background:#C8E6C9;"></span>
+                        </label>
+                        <label class="color-swatch" data-color="#F5F5F5" title="Off-White">
+                            <input type="radio" name="bg-color" value="#F5F5F5">
+                            <span class="swatch" style="background:#F5F5F5;"></span>
+                        </label>
+                        <label class="color-swatch" data-color="#FFE0E0" title="Light Red">
+                            <input type="radio" name="bg-color" value="#FFE0E0">
+                            <span class="swatch" style="background:#FFE0E0;"></span>
+                        </label>
+                        <label class="color-swatch" data-color="transparent" title="No Background">
+                            <input type="radio" name="bg-color" value="transparent">
+                            <span class="swatch no-bg"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Border Toggle -->
+                <section class="control-section">
+                    <h2 class="section-title">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                        Options
+                    </h2>
+                    <div class="toggle-row">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="show-border" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label">Show cut-line borders</span>
+                    </div>
+                    <div class="toggle-row">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="show-labels" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label">Show size labels</span>
+                    </div>
+                </section>
+
+                <!-- Generate Button -->
+                <button id="generate-btn" class="btn-primary" disabled>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 9V2H18V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 14H6V22H18V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Generate & Print
+                </button>
+            </aside>
+
+            <!-- RIGHT: Preview Area -->
+            <section id="preview-panel">
+                <div id="preview-empty" class="preview-empty">
+                    <div class="empty-illustration">
+                        <svg viewBox="0 0 120 120" fill="none">
+                            <rect x="10" y="20" width="100" height="80" rx="8" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+                            <circle cx="60" cy="50" r="16" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+                            <path d="M44 50C44 41.16 51.16 34 60 34C68.84 34 76 41.16 76 50" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+                            <rect x="30" y="72" width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                            <rect x="55" y="72" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                            <rect x="75" y="72" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        </svg>
+                    </div>
+                    <h3>Upload a photo to get started</h3>
+                    <p>Your print-ready ID photo template will appear here</p>
+                </div>
+                <div id="preview-content" class="preview-content hidden">
+                    <div class="preview-toolbar">
+                        <span id="preview-info" class="preview-info"></span>
+                        <button id="print-btn" class="btn-accent" title="Print Template">
+                            <svg viewBox="0 0 20 20" fill="none" width="18" height="18">
+                                <path d="M5 8V2H15V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 15H3C2.44772 15 2 14.5523 2 14V9C2 8.44772 2.44772 8 3 8H17C17.5523 8 18 8.44772 18 9V14C18 14.5523 17.5523 15 17 15H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15 12H5V18H15V12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Print
+                        </button>
+                    </div>
+                    <div id="preview-scroll" class="preview-scroll">
+                        <!-- Canvases rendered here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========== PRINT-ONLY CONTAINER ========== -->
+    <div id="print-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
